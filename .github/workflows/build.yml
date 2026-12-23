@@ -7,6 +7,11 @@ on:
         description: "Build target (contents, ttf, ttf-unhinted)"
         required: true
         default: "contents"
+      nerd_font:
+        description: "Also release a Nerd Fonts patched zip"
+        type: choice
+        options: [none, mono, standard]
+        default: "none"
 
 permissions:
   contents: write
@@ -33,6 +38,12 @@ jobs:
 
       - name: Run build
         run: bash build.sh ${{ github.event.inputs.build_target }}
+
+      - name: Patch with Nerd Fonts
+        if: github.event.inputs.nerd_font != 'none'
+        env:
+          NERD_FONT: ${{ github.event.inputs.nerd_font }}
+        run: bash patch-nerd.sh "$NERD_FONT" "$RUNNER_TEMP/IosevkaCustomNF.zip"
 
       - name: Prepare artifacts
         run: |
@@ -88,7 +99,9 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/IosevkaCustom.zip
+          files: |
+            artifacts/IosevkaCustom.zip
+            ${{ runner.temp }}/IosevkaCustomNF.zip
           tag_name: ${{ github.run_number }}
           name: "Iosevka"
           body_path: artifacts/update.md
