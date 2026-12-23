@@ -14,6 +14,7 @@ This repo provides a script to build **Iosevka Custom Fonts** automatically with
      - `contents` → TTF + Web Font
      - `ttf` → TTF
      - `ttf-unhinted` → TTF Unhinted
+   - Set **nerd_font** to `mono` or `standard` to also release `IosevkaCustomNF.zip` (Releases only).
 4. Grab your custom fonts from:
    - [Releases](../../releases) (zipped, with build log)
    - or from the `output` branch (latest build files)
