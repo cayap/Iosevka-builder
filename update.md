@@ -1,34 +1,49 @@
 ### Build Log
-- Build Time: 2025-12-25 22:55:22 UTC
-- Source Commit: 6c9c4e2b49ffb353f2e64e8a22905d194bb2f522
-- Build Target: contents
+- Build Time: 2026-12-23 22:44:18 UTC
+- Source Commit: 422cac96685d01a483bea7bc6639160e5bb66b39
+- Build Target: ttf
 
 ### private-build-plans.toml
 ```toml
 [buildPlans.IosevkaCustom]
 family = "Iosevka Custom"
-spacing = "fontconfig-mono"
-serifs = "slab"
+spacing = "term"
+serifs = "sans"
 noCvSs = true
 exportGlyphNames = false
 
-  [buildPlans.IosevkaCustom.ligations]
-  inherits = "dlig"
-
-[buildPlans.IosevkaCustom.weights.Regular]
-shape = 400
-menu = 400
-css = 400
+[buildPlans.IosevkaCustom.variants]
+inherits = "ss10"
 
 [buildPlans.IosevkaCustom.weights.Light]
 shape = 300
 menu = 300
 css = 300
 
+[buildPlans.IosevkaCustom.weights.Regular]
+shape = 400
+menu = 400
+css = 400
+
+[buildPlans.IosevkaCustom.weights.Bold]
+shape = 700
+menu = 700
+css = 700
+
 [buildPlans.IosevkaCustom.widths.Normal]
-shape = 548
+shape = 500
 menu = 5
 css = "normal"
+
+[buildPlans.IosevkaCustom.widths.Extended]
+shape = 600
+menu = 7
+css = "expanded"
+
+[buildPlans.IosevkaCustom.widths.Condensed]
+shape = 416
+menu = 3
+css = "condensed"
 
 [buildPlans.IosevkaCustom.slopes.Upright]
 angle = 0
