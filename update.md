@@ -1,7 +1,7 @@
 ### Build Log
-- Build Time: 2026-12-24 01:39:22 UTC
-- Source Commit: 05ecf8352685a2b16bac6583bda6eb36c0c98bb0
-- Build Target: ttf-unhinted
+- Build Time: 2026-12-24 07:00:05 UTC
+- Source Commit: e6dd85c2d2b6b591a08da2405ae267e4b91585d4
+- Build Target: ttf
 
 ### private-build-plans.toml
 ```toml
