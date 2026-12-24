@@ -20,7 +20,8 @@ input="$PWD/artifacts/TTF"
 [ -d "$input" ] || input="$PWD/artifacts/TTF-Unhinted"
 
 output="$(mktemp -d)"
-docker run --rm -v "$input:/in:ro" -v "$output:/out" "$PATCHER_IMAGE" "${args[@]}"
+# The image patches every font at once by default (PN=0), which runs out of memory with many fonts
+docker run --rm -e "PN=$(nproc)" -v "$input:/in:ro" -v "$output:/out" "$PATCHER_IMAGE" "${args[@]}"
 
 # The image's entrypoint exits 0 even when patching fails, so compare counts
 expected=$(find "$input" -type f -name '*.ttf' | wc -l)
