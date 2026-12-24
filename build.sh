@@ -2,10 +2,12 @@
 set -e
 
 TARGET="$1"
+# Regex of base plan names to build; each also matches its SC and C widths
+FAMILIES="${2:-.*}"
 
-# Name of the first build plan in the config
-PLAN=$(sed -n 's/^\[buildPlans\.\([A-Za-z0-9_-]*\)\][[:space:]]*$/\1/p' private-build-plans.toml | head -n 1)
-[ -n "$PLAN" ] || { echo "[ERROR] No build plan found" >&2; exit 1; }
+# Names of the selected build plans in the config
+mapfile -t PLANS < <(sed -n 's/^\[buildPlans\.\([A-Za-z0-9_-]*\)\][[:space:]]*$/\1/p' private-build-plans.toml | grep -E "^(${FAMILIES})(SC|C)?\$")
+[ "${#PLANS[@]}" -gt 0 ] || { echo "[ERROR] No build plan found" >&2; exit 1; }
 
 echo "[INFO] Clone Iosevka repo..."
 rm -rf Iosevka
@@ -23,14 +25,17 @@ else
 fi
 
 echo "[INFO] Start building with target: $TARGET"
-npm run build -- "$TARGET::$PLAN"
+npm run build -- "${PLANS[@]/#/$TARGET::}"
 
 echo "[INFO] Prepare output..."
 cd ..
 
 mkdir -p artifacts
 
-cp -r Iosevka/dist/"$PLAN"/* artifacts/
+# File names start with the plan name, so plans merge into the same folders
+for plan in "${PLANS[@]}"; do
+  cp -r Iosevka/dist/"$plan"/* artifacts/
+done
 
 rm -rf Iosevka/.git
 

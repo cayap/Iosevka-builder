@@ -6,7 +6,11 @@ on:
       build_target:
         description: "Build target (contents, ttf, ttf-unhinted)"
         required: true
-        default: "contents"
+        default: "ttf-unhinted"
+      families:
+        description: "Families to build (regex of base plan names, .* for all)"
+        required: true
+        default: "PEnvyCode|IosevkaPragmata"
       nerd_font:
         description: "Also release a Nerd Fonts patched zip"
         type: choice
@@ -37,7 +41,10 @@ jobs:
         run: bash setup.sh
 
       - name: Run build
-        run: bash build.sh ${{ github.event.inputs.build_target }}
+        env:
+          BUILD_TARGET: ${{ github.event.inputs.build_target }}
+          FAMILIES: ${{ github.event.inputs.families }}
+        run: bash build.sh "$BUILD_TARGET" "$FAMILIES"
 
       - name: Patch with Nerd Fonts
         if: github.event.inputs.nerd_font != 'none'
@@ -87,7 +94,8 @@ jobs:
 
           cp -r /tmp/artifacts/* .
 
-          git add -A
+          # The zip is over GitHub's 100 MB file limit with this many plans; the release carries it
+          git add -A -- . ':(exclude)IosevkaCustom.zip'
           git commit -m "Update build $(date -u +"%Y-%m-%d %H:%M:%S UTC")" || true
           git push origin update --force
 
